@@ -1,0 +1,23 @@
+[33mc58941a[m[33m ([m[1;36mHEAD[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{0}: pull --rebase origin main (start): checkout c58941ab709bf9b44c66c92fdec42eb482599a3f
+[33m1f6dc9b[m[33m ([m[1;32mmain[m[33m)[m HEAD@{1}: commit: ahi corregi algunos tests, hay dos que no pasan
+[33m2cc7ee0[m HEAD@{2}: commit: agregue un ultimo comentario
+[33maae7303[m HEAD@{3}: commit: ahora si termine ranking millas
+[33mf1bcb7c[m HEAD@{4}: commit (merge): ahi termine ranking millas
+[33ma143400[m HEAD@{5}: commit: ahi termine ranking millas
+[33m9d223c1[m HEAD@{6}: commit: agregue comentarios en casi todo
+[33m17e1a14[m HEAD@{7}: pull: Fast-forward
+[33mb78faa7[m HEAD@{8}: pull: Fast-forward
+[33m1b68266[m HEAD@{9}: commit: creo que agregue algo pero no me acuerdo que
+[33m7f1c4bc[m HEAD@{10}: commit: agregue lo de platino
+[33m948340d[m HEAD@{11}: commit: agregue las funciones boluds de airmilles, mañna veo de meterle a lo que falta
+[33m146aa0d[m HEAD@{12}: commit: mande cualquiera en algunas, ahora si
+[33m1bae79f[m HEAD@{13}: commit: arregle unas cositas, agregue ñlo que ññegue a hacer en airmiles y creo que termine ususario, CHECKAR TODO
+[33mfc01663[m HEAD@{14}: pull: Fast-forward
+[33maf33366[m HEAD@{15}: commit: empece heap y handle de heap pero esta lejos de estar terminado, mas que nada el heap
+[33mc7ba937[m HEAD@{16}: pull: Fast-forward
+[33m1d15958[m HEAD@{17}: commit: pusheo una oarte del trie, pero no esta terminado
+[33m4f18597[m HEAD@{18}: commit: implemente clases usuario y promocion, a la de usuario le faltan unas cositas
+[33md784208[m HEAD@{19}: Branch: renamed refs/heads/main to refs/heads/main
+[33md784208[m HEAD@{21}: Branch: renamed refs/heads/main to refs/heads/main
+[33md784208[m HEAD@{23}: Branch: renamed refs/heads/master to refs/heads/main
+[33md784208[m HEAD@{25}: commit (initial): cree la carpeta del tp TAD
