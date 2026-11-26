@@ -18,9 +18,11 @@ public class Promocion {
 
     //constructor para promociones CON tope
     public Promocion(String nombre, double factor, double tope) {
-        this(nombre, factor);
+        this.nombre = nombre;
+        this.factor = factor;
         this.tieneTope = true;
         this.tope = tope;
+        this.millasTotales = 0.0;
     }
 
     // devuelve el nombre de la promocion en O(1)

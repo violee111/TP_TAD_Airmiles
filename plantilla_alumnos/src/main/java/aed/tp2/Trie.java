@@ -5,7 +5,7 @@ public class Trie<V> {
     private static final int cant_letras_ascii = 256;
 
     private static class NodoTrie {
-        V valor;
+        Object valor;
         boolean esClave;
         NodoTrie[] hijos;
         int cantDeHijos;
@@ -44,7 +44,7 @@ public class Trie<V> {
             actual = actual.hijos[n];
         }
         if (actual.esClave) {
-            return actual.valor;
+            return (V) actual.valor;
         }
         return null;
     }
@@ -52,21 +52,20 @@ public class Trie<V> {
         
         NodoTrie actual = this.raiz;
 
-        for (int i = 0; i<clave.length(); i++) {
-            
+        for (int i = 0; i < clave.length(); i++) {
             int n = (int) clave.charAt(i);
-            if (n < 0 || n >= cant_letras_ascii) ;
+            if (n < 0 || n >= cant_letras_ascii) {
 
-            if (actual.hijos[n] == null) {
-                actual.hijos[n] = new NodoTrie(); //instancio el nodo que va a estar en la posicion n reprecentando al caracter i del nombre_promo 
-                actual.cantDeHijos ++;         
-            }
-
-            actual = actual.hijos[n]; // paso al siguiente nodo para continuar con el for
+                if (actual.hijos[n] == null) {
+                    actual.hijos[n] = new NodoTrie(); // instancio el nodo que va a estar en la posicion n reprecentando al caracter i del nombre_promo 
+                    actual.cantDeHijos ++;         
+                }
+                actual = actual.hijos[n]; // paso al siguiente nodo para continuar con el for
+                }
         }
         if (!actual.esClave) { // me fijo que la promocion que me mandaron no sea una que ya estaba guardada
             actual.esClave = true; // como no estaba guardada es una promocion nueva entonces se aumenta el tamaño del trie y se actualiza esClave.
-            this.tamaño = this.tamaño +1; // el tamano aumenta una ves que ya agregaste una nueva palabra
+            this.tamaño = this.tamaño + 1; // el tamano aumenta una ves que ya agregaste una nueva palabra
         }
 
         actual.valor = valor;

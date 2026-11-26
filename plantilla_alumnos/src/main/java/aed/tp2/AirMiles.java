@@ -7,7 +7,7 @@ import java.util.ArrayList;
 // el peor caso son los del enunciadoo y estan en el archivo de justificacion
 public class AirMiles implements SistemaAirMiles {
     private ABB<Integer, Usuario> usuarios;
-    private TriePromociones promociones;
+    private Trie<Promocion> promociones;
     private Heap<Usuario> rankingHeap;
 
     private Usuario masAcumulador;
@@ -16,7 +16,7 @@ public class AirMiles implements SistemaAirMiles {
     // constructor de AirMiles, que inicializa las estructuras vacías en O(1)
     public AirMiles() {
         this.usuarios = new ABB<>();
-        this.promociones = new TriePromociones();
+        this.promociones = new Trie<>();
         this.rankingHeap = new Heap<>();
         this.masAcumulador = null;
         this.masCanjeador = null;
@@ -190,13 +190,13 @@ public class AirMiles implements SistemaAirMiles {
     // da de alta una promoción SIN tope en el Trie en O(|L|)
     public void iniciarPromocion(String nombre, double factor) {
         Promocion p = new Promocion(nombre, factor);
-        this.promociones.insertar(p);
+        this.promociones.insertar(nombre, p);
     }
 
     // da de alta una promocion CON tope en el Trie en O(|L|)
     public void iniciarPromocionConTope(String nombre, double factor, double tope) {
-        Promocion p = new Promocion(nombre, factor, tope);
-        this.promociones.insertar(p);
+        Promocion p = new Promocion(nombre, factor, true);
+        this.promociones.insertar(nombre, p);
     }
 
     // da de baja una promocion activa en el Trie en O(|L|)
