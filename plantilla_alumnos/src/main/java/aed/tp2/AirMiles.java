@@ -73,7 +73,7 @@ public class AirMiles implements SistemaAirMiles {
         actualizarExtremos(nuevo);
     } // en total cuasta O(log U) + O(1) = O(log U) 
 
-    // acrediat millas por vuelvo teniendo en cuenta las promociones en O(log (U) + |L|)
+    // acrediat millas por vuelvo teniendo en cuenta las promociones activas y su factor en O(log (U) + |L|)
     public void acumularMillas(int id, double distancia, String nombrePromo) {
         Usuario valor = this.usuarios.obtener(id);  
         double factorCate = valor.factorCategoria(); 
@@ -81,26 +81,31 @@ public class AirMiles implements SistemaAirMiles {
         Promocion promo = null;
 
         if (nombrePromo != null) {
-            promo = this.promociones.obtener(nombrePromo); // busca en el Trie en O(log (|L|))
+            promo = this.promociones.obtener(nombrePromo); // busca en el Trie en O(|L|)
             if (promo != null) {
                 double candidato = distancia * factorCate * promo.getFactor();
 
                 if (promo.tieneTope()) {
                     double restanteTope = promo.getTope() - promo.getMillasTotales();
 
-                    // si supera el tope, solo se le da hasta que lo alcanze
+                    // vemos si el vuelo entra en lo que queda restante de la promocion con tope.
                     if (candidato <= restanteTope) {
                         millas_a_sumar = candidato;
                         promo.sumaMillasTotales(candidato);
-                    } else {
-                        millas_a_sumar = restanteTope;
+                    } else {//decidimos que si el vuelo supera al restante tope  se le aplicara la promocion hasta compeltar el tope de la promocion y luego
+                            // la distancia que este usuario viaje apartie de haber completado el tope de la promocion se acumularan como distancia restante* factorcategoria 
+                        double distanciaParaLlegarAlTope = restanteTope/(factorCate * promo.getFactor());
+                        double distanciaQueYaNoCuentaConFactorPromo = distancia - distanciaParaLlegarAlTope;
+
+                        millas_a_sumar = restanteTope + distanciaQueYaNoCuentaConFactorPromo * factorCate;
+
                         promo.sumaMillasTotales(restanteTope);
                     }
 
                     if (promo.alcanzaTope()) {
-                        this.promociones.eliminar(nombrePromo); //remueva la promo del Trie en O(|L|)
+                        this.promociones.eliminar(nombrePromo); //se elimina la promo del Trie en O(|L|)
                     }
-                    // Si no entra en el tope millas_asumar se queda igual con distancia
+
                 } else {
                     millas_a_sumar = candidato;
                     promo.sumaMillasTotales(candidato);
@@ -182,8 +187,11 @@ public class AirMiles implements SistemaAirMiles {
         }
         //restauramos el heap original
         for (int i = 0; i < k; i += 1) {
-            Usuario u = usuariosDesencolados[i];
-            this.rankingHeap.agregar(u); 
+            Usuario u = usuariosDesencolados[i];// correccion agregue  u.setHandleHeap(handle); lo que estaba pasando es que al usar agregar se estaba creando un nuevo handle
+                                                // el handleDeheap de ese usuario. Pero en usuario si se veia su atributo handleheap ese nunca se actualizaba lo que generaba un solapamiento cuando se le actualizaba un valor a ese u usuario porque se buscaba a cual direccion de memoeria apuntaba su handleheap y era a esa direcion a la que se la modificaba 
+                                                // como esa direccion no era la verdadera direccion por no haberse actualizado creo un solapamiento actualizando un usuario que no debia de ser actualizado porque el handleheap de usuaruio apuntaba a otro handledeheap 
+           Handle<Usuario> handle =  this.rankingHeap.agregar(u);
+            u.setHandleHeap(handle);
         }
         return res;
     }
