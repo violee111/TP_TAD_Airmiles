@@ -135,17 +135,18 @@ public class AirMiles implements SistemaAirMiles {
         Usuario receptor = this.usuarios.obtener(destino);
 
         // descuenta del usuario "origen" y  acredita en usuario "destino" en O(1)
-        if ((dador != null && receptor != null && dador != receptor)&& cantidad <= dador.getMillasDisponibles() && cantidad >0) {
-            dador.debitarTransferencia(cantidad);
+        if ((dador != null && receptor != null && dador != receptor) && cantidad <= dador.getMillasDisponibles() && cantidad >0) {
+            dador.debitarTransferencia(cantidad); // ahora sí incrementa millasCanjeadasHist
             receptor.acreditarTransferencia(cantidad);
             dador.registrarInteraccionCon(receptor);
             receptor.registrarInteraccionCon(dador);
-            }
+            
         // modifica prioridad de usuarios en heap en O(log (U))
             dador.getHandleHeap().modificar(dador);
             receptor.getHandleHeap().modificar(receptor);
 
             actualizarExtremos(dador);
+        }
     }
 
     // consulta saldo disponible de millas de un usuario en O(log (U))
@@ -195,7 +196,7 @@ public class AirMiles implements SistemaAirMiles {
 
     // da de alta una promocion CON tope en el Trie en O(|L|)
     public void iniciarPromocionConTope(String nombre, double factor, double tope) {
-        Promocion p = new Promocion(nombre, factor, true);
+        Promocion p = new Promocion(nombre, factor, tope);
         this.promociones.insertar(nombre, p);
     }
 
@@ -231,11 +232,11 @@ public class AirMiles implements SistemaAirMiles {
           while (iterar.haySiguiente()) {
 
               Usuario u = iterar.siguiente();
-                if(!u.esTransferidorInvalido() && u.getCompaTransferencia()!=null && !(u.getCompaTransferencia().esTransferidorInvalido()) && u.getCompaTransferencia().getCompaTransferencia() == u){ // con esto verifico todo lo necesesario para saber que mis usuarios son ambos transferidoores validos y existen 
+                if(!u.esTransferidorInvalido() && u.getContraparteTransferencia()!=null && !(u.getContraparteTransferencia().esTransferidorInvalido()) && u.getContraparteTransferencia().getContraparteTransferencia() == u){ // con esto verifico todo lo necesesario para saber que mis usuarios son ambos transferidoores validos y existen 
                    
-                  if (u.getId()< u.getCompaTransferencia().getId()) { // filtro las tuplas de esta forma me aseguro de que no halla repetidos (a,b)y (b,a).
+                  if (u.getId()< u.getContraparteTransferencia().getId()) { // filtro las tuplas de esta forma me aseguro de que no halla repetidos (a,b)y (b,a).
                       
-                   int[] tupla = new int[]{(u.getId()),(u.getCompaTransferencia().getId())};
+                   int[] tupla = new int[]{(u.getId()),(u.getContraparteTransferencia().getId())};
                    lista_de_pares.add(tupla);
                   }
                 }

@@ -7,7 +7,7 @@ public class Usuario implements Comparable<Usuario> {
     private double millasCanjeadasHist;
 
     //para manejo de transferencia s exclusivas (complejidad(1))
-    private Usuario compaTransferencia; //cmabiar nombre, no se me ocurrio algo mejor
+    private Usuario contraparteTransferencia; //cmabiar nombre, no se me ocurrio algo mejor
     private boolean huboTransferencia;
     private boolean esTransferidorInvalido;
 
@@ -19,7 +19,7 @@ public class Usuario implements Comparable<Usuario> {
         this.millasDisponibles = 0.0;
         this.montoMillasHist = 0.0;
         this.millasCanjeadasHist = 0.0;
-        this.compaTransferencia = null;
+        this.contraparteTransferencia = null;
         this.huboTransferencia = false;
         this.esTransferidorInvalido = false;
     }
@@ -77,6 +77,7 @@ public class Usuario implements Comparable<Usuario> {
     //descontar millas cuando se hace una transferencia enviada (complejidad O(1))
     public void debitarTransferencia(double cant) {
         this.millasDisponibles -= cant;
+        this.millasCanjeadasHist += cant;
     }
 
     //para acreditar millas recibidas en una transferencia (complejidad O(1))
@@ -89,17 +90,17 @@ public class Usuario implements Comparable<Usuario> {
         if (this.esTransferidorInvalido) {
             return;
         }
-        if (this.compaTransferencia == null) {
-            this.compaTransferencia = otro;
-        } else if (this.compaTransferencia.getId() != otro.getId()) {
+        if (this.contraparteTransferencia == null) {
+            this.contraparteTransferencia = otro;
+        } else if (this.contraparteTransferencia.getId() != otro.getId()) {
             this.esTransferidorInvalido = true;
-            this.compaTransferencia = null;
+            this.contraparteTransferencia = null;
         }
     }
 
     // devuelve la referencia al usuario con el que tuvo transferencia (complejidad O(1))
-    public Usuario getCompaTransferencia() {
-        return this.compaTransferencia;
+    public Usuario getContraparteTransferencia() {
+        return this.contraparteTransferencia;
     }
 
     // devuelve true si el usuario cumple que es exclisivo en O(1)
@@ -111,9 +112,9 @@ public class Usuario implements Comparable<Usuario> {
     public String uConsultarCategoria() {
         if (this.millasDisponibles < 10000.0) {
             return "Bronce";
-        } else if (this.millasDisponibles < 50000.0) {
+        } else if (this.montoMillasHist < 50000.0) {
             return "Plata";
-        } else if (this.millasDisponibles < 100000.0) {
+        } else if (this.montoMillasHist < 1000000.0) {
             return "Oro";
         } else {
             return "Platino";
