@@ -2,8 +2,7 @@ package aed.tp2;
 
 import java.util.ArrayList;
 
-// la complejidad comentada en los comentarios (valga la reduncncia) son el caso promedio, 
-// el peor caso son los del enunciadoo y estan en el archivo de justificacionda en los comentarios (valga la reduncncia) son el caso promedio, 
+// la complejidad comentada en los comentarios (valga la redundancia) son el caso promedio, 
 // el peor caso son los del enunciadoo y estan en el archivo de justificacion
 public class AirMiles implements SistemaAirMiles {
     private ABB<Integer, Usuario> usuarios;
@@ -26,7 +25,7 @@ public class AirMiles implements SistemaAirMiles {
     @Override
     public void registrarUsuario(int id) {
         Usuario nuevo = new Usuario(id); // instancia usuario en O(1)
-        this.usuarios.agregar_nuevo_usuario(id, nuevo); // lo inserta en el ABB en O(log (U))
+        this.usuarios.agregar(id, nuevo); // lo inserta en el ABB en O(log (U))
 
         Handle<Usuario> handle = this.rankingHeap.agregar(nuevo); //en cola en el heap en O(log (U))
         nuevo.setHandleHeap(handle); // asocia el handle al usuario en O(1)
@@ -52,7 +51,7 @@ public class AirMiles implements SistemaAirMiles {
     // misma forma que registrarUsuario pero con bonoReferido y acreditando millas al referidor
     public void registrarUsuarioConReferidor(int id, int ref) {
         Usuario nuevo = new Usuario(id); //registra usuario con bonoReferido
-        this.usuarios.agregar_nuevo_usuario(id, nuevo);
+        this.usuarios.agregar(id, nuevo);
 
         Handle<Usuario> handleDeNuevo = this.rankingHeap.agregar(nuevo); //lo agrega a ABB y lo inserta en el heap, que lo ubixa donde correspone en el handle por las 500 millas
         nuevo.setHandleHeap(handleDeNuevo);
@@ -77,7 +76,7 @@ public class AirMiles implements SistemaAirMiles {
     public void acumularMillas(int id, double distancia, String nombrePromo) {
         Usuario valor = this.usuarios.obtener(id);  
         double factorCate = valor.factorCategoria(); 
-        double millas_a_sumar = distancia * factorCate;
+        double millasASumar = distancia * factorCate;
         Promocion promo = null;
 
         if (nombrePromo != null) {
@@ -90,14 +89,14 @@ public class AirMiles implements SistemaAirMiles {
 
                     // vemos si el vuelo entra en lo que queda restante de la promocion con tope.
                     if (candidato <= restanteTope) {
-                        millas_a_sumar = candidato;
+                        millasASumar = candidato;
                         promo.sumaMillasTotales(candidato);
                     } else {//decidimos que si el vuelo supera al restante tope  se le aplicara la promocion hasta compeltar el tope de la promocion y luego
                             // la distancia que este usuario viaje apartie de haber completado el tope de la promocion se acumularan como distancia restante* factorcategoria 
                         double distanciaParaLlegarAlTope = restanteTope/(factorCate * promo.getFactor());
                         double distanciaQueYaNoCuentaConFactorPromo = distancia - distanciaParaLlegarAlTope;
 
-                        millas_a_sumar = restanteTope + distanciaQueYaNoCuentaConFactorPromo * factorCate;
+                        millasASumar = restanteTope + distanciaQueYaNoCuentaConFactorPromo * factorCate;
 
                         promo.sumaMillasTotales(restanteTope);
                     }
@@ -107,13 +106,13 @@ public class AirMiles implements SistemaAirMiles {
                     }
 
                 } else {
-                    millas_a_sumar = candidato;
+                    millasASumar = candidato;
                     promo.sumaMillasTotales(candidato);
                 }
             }
         }   
 
-        valor.acreditarMillas(millas_a_sumar);
+        valor.acreditarMillas(millasASumar);
         valor.getHandleHeap().modificar(valor); 
         actualizarExtremos(valor); 
 
@@ -232,7 +231,7 @@ public class AirMiles implements SistemaAirMiles {
     // devuelve un arreglo de tuplas con los pares de usuarios exclusivos, es decir, 
     // que se transfieren millas entre sí en O(U)
     public int[][] paresTransferidoresExclusivos() {
-           Iterador <Usuario> iterar = this.usuarios.iterar_arbol();
+           Iterador <Usuario> iterar = this.usuarios.iterarArbol();
          
 
           ArrayList <int[]> lista_de_pares = new ArrayList<int[]>();

@@ -8,7 +8,6 @@ public class Usuario implements Comparable<Usuario> {
 
     //para manejo de transferencia s exclusivas (complejidad(1))
     private Usuario contraparteTransferencia; //cmabiar nombre, no se me ocurrio algo mejor
-    private boolean huboTransferencia;
     private boolean esTransferidorInvalido;
 
     private Handle<Usuario> handleHeap; // para rankingMillas
@@ -20,7 +19,6 @@ public class Usuario implements Comparable<Usuario> {
         this.montoMillasHist = 0.0;
         this.millasCanjeadasHist = 0.0;
         this.contraparteTransferencia = null;
-        this.huboTransferencia = false;
         this.esTransferidorInvalido = false;
     }
 
@@ -86,7 +84,6 @@ public class Usuario implements Comparable<Usuario> {
     }
     //para registrar interaccion entre usuarios (interaccion = alguna transferencia)
     public void registrarInteraccionCon(Usuario otro) {
-        this.huboTransferencia = true;
         if (this.esTransferidorInvalido) {
             return;
         }

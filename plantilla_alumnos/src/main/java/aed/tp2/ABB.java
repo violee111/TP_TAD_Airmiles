@@ -30,7 +30,7 @@ public ABB (){
 
 // aca vamos a recorrer el arbol desde la raiz para ver si la clave es decir si el usuario ya existia.
 // vamos bajando por izquierda o derecha segun corresponda. si recorrio todo el arbol y nunca encontro ningun conincidencia entonces da false
-public boolean  pertenece_usuario (K clave) {
+public boolean pertenece (K clave) {
     Nodo actual = this.raiz;
 
     while (actual != null) {
@@ -48,22 +48,22 @@ public boolean  pertenece_usuario (K clave) {
     return false;
 }
 //nos devulve la cantidad de usuarios que hay dentro del arbol
-public int cantidad_de_usuarios_en_sistema (){
+public int cantidad (){
     return (this.cantidad);
 }
 
 //aca incertamos un nuevo usuarioen el ABB pero para eso el usuario no debe de estar repetido.
 //si el arbol esta vacio pasa a ser la raiz del arbol.Si no, busco cuál va a ser su nodo padre 
 // bajando por las ramas, lo engancho a izquierda o derecha según la clave
-public void agregar_nuevo_usuario (K clave, V valor){
+public void agregar (K clave, V valor){
 
-    Nodo nuevo_usuario = new Nodo (clave , valor); // defino el nodo que va a ingresar.
+    Nodo nuevoUsuario = new Nodo (clave , valor); // defino el nodo que va a ingresar.
     Nodo actual = this.raiz;
     Nodo padre = null;
     
-    if (! pertenece_usuario (clave)){
+    if (! pertenece (clave)){
     if (this.raiz == null){
-        this.raiz = nuevo_usuario;
+        this.raiz = nuevoUsuario;
     }
     else{
           // tengo que buscar el nodo padre del que va a ser mi nuevo usuario
@@ -78,12 +78,12 @@ public void agregar_nuevo_usuario (K clave, V valor){
           }
 
           if (padre.clave.compareTo(clave)>0) {
-            padre.izquierda = nuevo_usuario;
-            nuevo_usuario.padre = padre;
+            padre.izquierda = nuevoUsuario;
+            nuevoUsuario.padre = padre;
           }
-          else{
-            padre.derecha = nuevo_usuario;
-            nuevo_usuario.padre = padre;
+          else {
+            padre.derecha = nuevoUsuario;
+            nuevoUsuario.padre = padre;
           }
      }
      this.cantidad = this.cantidad+1;
@@ -111,16 +111,16 @@ public V obtener (K clave){
    }
 
    //se instnacia el iterador para poder recorrer los elementos del árbol de menor a mayor.
-public Iterador<V> iterar_arbol (){ // instancio- creo el iterado dentro de esta clase 
-      return new  ABB_iterador() ; 
+public Iterador<V> iterarArbol (){ // instancio- creo el iterado dentro de esta clase 
+      return new  ABBIterador() ; 
    }
 
-   public class ABB_iterador implements  Iterador<V>{
+   public class ABBIterador implements  Iterador<V>{
     private Nodo actual;
 
 // Constructor del iterador: arranco en la raíz y bajo todo a la izquierda 
 // para pararme en el valor más chico de todo el árbol
-    public ABB_iterador(){
+    public ABBIterador(){
         this.actual = raiz;
         if (this.actual !=null) {
         while (this.actual.izquierda!= null) {
@@ -167,11 +167,6 @@ public Iterador<V> iterar_arbol (){ // instancio- creo el iterado dentro de esta
     public V anterior() {
         return null;
     }
-
-
- }
-
-
-
+    }
 
 }
