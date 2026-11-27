@@ -54,7 +54,7 @@ public class Trie<V> {
 
         for (int i = 0; i < clave.length(); i++) {
             int n = (int) clave.charAt(i);
-            if (n < 0 || n >= cant_letras_ascii) {
+            if (n > 0 & n < cant_letras_ascii) {
 
                 if (actual.hijos[n] == null) {
                     actual.hijos[n] = new NodoTrie(); // instancio el nodo que va a estar en la posicion n reprecentando al caracter i del nombre_promo 

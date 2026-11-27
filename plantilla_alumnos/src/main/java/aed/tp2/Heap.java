@@ -62,9 +62,10 @@ public class Heap<T extends Comparable<T>> {
         if (i < 0 || i >= tamaño())
             return;
         int ultimo = tamaño() - 1;
-        swap(i, ultimo);
+        swap(i, ultimo); 
+        this.arr.get(ultimo).pos = -1;
         this.arr.remove(ultimo);
-
+  
         if (i < tamaño()) { //O(1)
             siftUp(i); // O(log n)
             siftDown(i); //O(log n)
