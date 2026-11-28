@@ -49,12 +49,21 @@ public class Trie<V> {
         return null;
     }
     public void insertar (String clave, V valor){
-        
+
+        if (clave == null) {
+            return;
+        }
+        for (int i = 0; i < clave.length(); i++) { // si la clave es nula o tiene un caracter fuera de rango se cancela su insercion
+            int n = (int) clave.charAt(i);
+            if (n < 0 || n >= cant_letras_ascii) {
+                return;
+            }
+        }
         NodoTrie actual = this.raiz;
 
         for (int i = 0; i < clave.length(); i++) {
             int n = (int) clave.charAt(i);
-            if (n > 0 && n < cant_letras_ascii) {
+            if (n >= 0 && n < cant_letras_ascii) {
 
                 if (actual.hijos[n] == null) {
                     actual.hijos[n] = new NodoTrie(); // instancio el nodo que va a estar en la posicion n reprecentando al caracter i del nombre_promo 
@@ -70,6 +79,7 @@ public class Trie<V> {
 
         actual.valor = valor;
     }
+
    public void eliminar(String clave) {
         if (clave == null) { 
             return;

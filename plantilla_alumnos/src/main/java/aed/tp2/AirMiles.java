@@ -69,12 +69,16 @@ public class AirMiles implements SistemaAirMiles {
                 actualizarExtremos(referidor);
             }
         }
-        actualizarExtremos(nuevo);
+    //    actualizarExtremos(nuevo);
     } // en total cuasta O(log U) + O(1) = O(log U) 
 
     // acrediat millas por vuelvo teniendo en cuenta las promociones activas y su factor en O(log (U) + |L|)
     public void acumularMillas(int id, double distancia, String nombrePromo) {
+
         Usuario valor = this.usuarios.obtener(id);  
+        if (valor == null) {
+            return;
+        }
         double factorCate = valor.factorCategoria(); 
         double millasASumar = distancia * factorCate;
         Promocion promo = null;
@@ -164,7 +168,11 @@ public class AirMiles implements SistemaAirMiles {
 
     // consulta categoría de un usuario en O(log (U))
     public String consultarCategoria(int id) {
+
        Usuario u = this.usuarios.obtener(id);
+       if (u == null){
+        return  null;
+       }
        return u.uConsultarCategoria();
     }
 
@@ -234,7 +242,7 @@ public class AirMiles implements SistemaAirMiles {
            Iterador <Usuario> iterar = this.usuarios.iterarArbol();
          
 
-          ArrayList <int[]> lista_de_pares = new ArrayList<int[]>();
+          ArrayList <int[]> listaDePares = new ArrayList<int[]>();
           
           while (iterar.haySiguiente()) {
 
@@ -244,14 +252,14 @@ public class AirMiles implements SistemaAirMiles {
                   if (u.getId()< u.getContraparteTransferencia().getId()) { // filtro las tuplas de esta forma me aseguro de que no halla repetidos (a,b)y (b,a).
                       
                    int[] tupla = new int[]{(u.getId()),(u.getContraparteTransferencia().getId())};
-                   lista_de_pares.add(tupla);
+                   listaDePares.add(tupla);
                   }
                 }
           }
           
-          int[][] resultado = new int[lista_de_pares.size()][2]; // tengo que pasar todo a una lsita simple porque sino tengo incompatibilidad de tipos 
-          for (int i = 0 ; i <lista_de_pares.size(); i++) {
-             resultado[i] = lista_de_pares.get(i); 
+          int[][] resultado = new int[listaDePares.size()][2]; // tengo que pasar todo a una lsita simple porque sino tengo incompatibilidad de tipos 
+          for (int i = 0 ; i <listaDePares.size(); i++) {
+             resultado[i] = listaDePares.get(i); 
           } 
 
           

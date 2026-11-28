@@ -22,13 +22,13 @@ public class Usuario implements Comparable<Usuario> {
         this.esTransferidorInvalido = false;
     }
 
-    public Usuario(int id, double bonoReferido) {
-        this(id);
-        if (bonoReferido > 0.0) {
-            this.millasDisponibles = bonoReferido;
-            this.montoMillasHist = bonoReferido;
-        }
-    }
+//   public Usuario(int id, double bonoReferido) {
+//        this(id);
+//       if (bonoReferido > 0.0) {
+//           this.millasDisponibles = bonoReferido;
+//           this.montoMillasHist = bonoReferido;
+//       }
+//   }
 
     // devuelve el id del usuario en O(1)
     public int getId() {
