@@ -7,7 +7,7 @@ public class Usuario implements Comparable<Usuario> {
     private double millasCanjeadasHist;
 
     //para manejo de transferencia s exclusivas (complejidad(1))
-    private Usuario contraparteTransferencia; //cmabiar nombre, no se me ocurrio algo mejor
+    private Usuario contraparteTransferencia;
     private boolean esTransferidorInvalido;
 
     private Handle<Usuario> handleHeap; // para rankingMillas
@@ -21,14 +21,6 @@ public class Usuario implements Comparable<Usuario> {
         this.contraparteTransferencia = null;
         this.esTransferidorInvalido = false;
     }
-
-//   public Usuario(int id, double bonoReferido) {
-//        this(id);
-//       if (bonoReferido > 0.0) {
-//           this.millasDisponibles = bonoReferido;
-//           this.montoMillasHist = bonoReferido;
-//       }
-//   }
 
     // devuelve el id del usuario en O(1)
     public int getId() {
@@ -106,7 +98,7 @@ public class Usuario implements Comparable<Usuario> {
     }
 
     //devuelve categoria segun millas disponibles (complejidad O(1))
-    public String uConsultarCategoria() {
+    public String consultar() {
         if (this.montoMillasHist < 10000.0) {
             return "Bronce";
         } else if (this.montoMillasHist < 50000.0) {

@@ -24,12 +24,6 @@ public class Heap<T extends Comparable<T>> {
         return this.arr.get(0).valor;
     }//Complejidad: O(1)
 
-//    public T obtener(int i) {
-//        if (i < 0 || i >= tamaño())
-//            return null;
-//        return this.arr.get(i).valor;
-//    }//Complejidad: O(1)
-
     public Handle<T> agregar(T valor) {
         int indice = tamaño();//O(1)
         HandleDeHeap h_valor = new HandleDeHeap(indice, valor);//O(1)
@@ -45,16 +39,6 @@ public class Heap<T extends Comparable<T>> {
         eliminarEnHeap(0); //O(log n) elimina la raiz y reordena
         return maximo; //O(1)
     }//Complejidad: O(log n)
-
-    
-//    public Handle<T> desencolarHandle() {
-//        if (estaVacio()) // O(1)
-//            return null;
-//        Handle<T> handleMaximo = this.arr.get(0); // O(1), guarda la referencia al handledeheap de la raíz
-//                                                   
-//        eliminarEnHeap(0);// O(log n), saca la referencia al handleheap del índice 0 y reordena 
-//        return handleMaximo; // O(1) devuelve el Handle desencolado , que está fuera del heap
-//    }//Complejidad: O(log n)
 
 
     //Borra el elemento que esta en la posicion i */
