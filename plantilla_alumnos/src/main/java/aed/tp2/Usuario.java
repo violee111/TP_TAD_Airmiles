@@ -98,7 +98,7 @@ public class Usuario implements Comparable<Usuario> {
     }
 
     //devuelve categoria segun millas disponibles (complejidad O(1))
-    public String consultar() {
+    public String categoria() {
         if (this.montoMillasHist < 10000.0) {
             return "Bronce";
         } else if (this.montoMillasHist < 50000.0) {

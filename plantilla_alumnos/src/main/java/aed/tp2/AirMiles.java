@@ -173,7 +173,7 @@ public class AirMiles implements SistemaAirMiles {
        if (u == null){
         return  null;
        }
-       return u.consultar();
+       return u.categoria();
     }
 
     // devuelve los n usuarios con mayor cantidad de millas disponibles en O(n log (U))
